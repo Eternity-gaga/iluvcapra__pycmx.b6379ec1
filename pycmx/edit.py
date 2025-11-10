@@ -54,7 +54,8 @@ class Edit:
                               self.trans_name_statement.name)
         else:
             return Transition(self.edit_statement.trans,
-                              self.edit_statement.trans_op, None)
+                              None,
+                              self.edit_statement.trans_op)
 
     @property
     def source_in(self) -> str:
