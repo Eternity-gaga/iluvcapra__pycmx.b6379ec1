@@ -47,7 +47,7 @@ class ChannelMap:
 
     @a1.setter
     def a1(self, val: bool):
-        self.set_audio_channel(1, val)
+        self.set_audio_channel(0, val)
 
     @property
     def a2(self) -> bool:
