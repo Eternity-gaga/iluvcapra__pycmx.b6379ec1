@@ -41,8 +41,9 @@ class ChannelMap:
             yield c
 
     @property
-    def a1(self) -> bool:
+    def a1(self) ->bool:
         """True if A1 is included"""
+        """TODO: Implement this function"""
         return self.get_audio_channel(1)
 
     @a1.setter
