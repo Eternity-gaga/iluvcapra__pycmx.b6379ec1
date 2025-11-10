@@ -50,9 +50,10 @@ class Transition:
         return self.transition == 'D'
 
     @property
-    def wipe(self) -> bool:
-        "`True` if this transition is a wipe."
-        return self.transition.startswith('W')
+    def wipe(self) ->bool:
+        """`True` if this transition is a wipe."""
+        """TODO: Implement this function"""
+        return self.transition == Transition.Wipe
 
     @property
     def effect_duration(self) -> int:
