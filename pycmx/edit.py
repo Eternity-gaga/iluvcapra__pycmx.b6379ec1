@@ -49,12 +49,12 @@ class Edit:
         Get the :obj:`Transition` object associated with this edit.
         """
         if self.trans_name_statement:
-            return Transition(self.edit_statement.trans,
-                              self.edit_statement.trans_op,
+            return Transition(self.edit_statement.trans_op,
+                              self.edit_statement.trans,
                               self.trans_name_statement.name)
         else:
-            return Transition(self.edit_statement.trans,
-                              self.edit_statement.trans_op, None)
+            return Transition(self.edit_statement.trans_op,
+                              self.edit_statement.trans, None)
 
     @property
     def source_in(self) -> str:
