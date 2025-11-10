@@ -22,14 +22,6 @@ def all_video_edits(edl):
 
 def get_scene_name(edit, pattern):
     scene_extractor = re.compile(pattern, re.I)
-    if edit.clip_name is None:
-        return None
-    else:
-        match_data = re.match(scene_extractor, edit.clip_name)
-        if match_data:
-            return match_data[1]
-        else:
-            return edit.clip_name
 
 
 def output_cmx(outfile, out_list):
