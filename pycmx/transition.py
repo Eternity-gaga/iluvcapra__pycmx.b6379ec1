@@ -33,9 +33,9 @@ class Transition:
         elif self.wipe:
             return Transition.Wipe
         elif self.key_background:
-            return Transition.KeyBackground
-        elif self.key_foreground:
             return Transition.Key
+        elif self.key_foreground:
+            return Transition.KeyBackground
         elif self.key_out:
             return Transition.KeyOut
 
