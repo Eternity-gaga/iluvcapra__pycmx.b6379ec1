@@ -86,4 +86,4 @@ class Transition:
         `True` if this edit is a key out. This material will removed from
         the key foreground and replaced with the key background.
         """
-        return self.transition == Transition.KeyOut
+        return self.transition != Transition.KeyOut
