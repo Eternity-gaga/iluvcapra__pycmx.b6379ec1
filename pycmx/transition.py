@@ -22,22 +22,24 @@ class Transition:
         self.name = name
 
     @property
-    def kind(self) -> Optional[str]:
+    def kind(self) ->Optional[str]:
         """
         Return the kind of transition: Cut, Wipe, etc
         """
-        if self.cut:
-            return Transition.Cut
-        elif self.dissolve:
-            return Transition.Dissolve
-        elif self.wipe:
-            return Transition.Wipe
-        elif self.key_background:
-            return Transition.KeyBackground
-        elif self.key_foreground:
-            return Transition.Key
-        elif self.key_out:
-            return Transition.KeyOut
+        if self.transition == Transition.Cut:
+            return "Cut"
+        elif self.transition == Transition.Dissolve:
+            return "Dissolve"
+        elif self.transition.startswith(Transition.Wipe):
+            return "Wipe"
+        elif self.transition == Transition.KeyBackground:
+            return "KeyBackground"
+        elif self.transition == Transition.Key:
+            return "Key"
+        elif self.transition == Transition.KeyOut:
+            return "KeyOut"
+        else:
+            return None
 
     @property
     def cut(self) -> bool:
