@@ -30,7 +30,7 @@ class Edit:
         this edit. Line numbers a zero-indexed, such that the
         "TITLE:" record is line zero.
         """
-        return self.edit_statement.line_number
+        return self.edit_statement.line_number + 1
 
     @property
     def channels(self) -> ChannelMap:
