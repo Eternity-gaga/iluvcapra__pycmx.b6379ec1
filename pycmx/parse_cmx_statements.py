@@ -137,8 +137,9 @@ def _parse_remark(line, line_number) -> object:
         return StmtRemark(text=line, line_number=line_number)
 
 
-def _parse_effects_name(line, line_number) -> StmtEffectsName:
-    name = line[16:].strip()
+def _parse_effects_name(line, line_number) ->StmtEffectsName:
+    """TODO: Implement this function"""
+    name = line[15:].strip()
     return StmtEffectsName(name=name, line_number=line_number)
 
 
