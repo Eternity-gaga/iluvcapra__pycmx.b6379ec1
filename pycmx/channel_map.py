@@ -94,6 +94,7 @@ class ChannelMap:
             self.v = channels[0]
             self.a1 = channels[1]
             self.a2 = channels[2]
+            self._audio_channel_set = set()
         else:
             matchresult = match(alt_channel_re, event_str)
             if matchresult:
