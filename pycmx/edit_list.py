@@ -69,7 +69,7 @@ class EditList:
         A generator for all the unrecognized statements in the list.
         """
         for s in self.event_statements:
-            if type(s) is StmtUnrecognized:
+            if isinstance(s, StmtUnrecognized):
                 yield s
 
     @property
