@@ -60,7 +60,7 @@ class Transition:
 
         In the event of a key event, this is the duration of the fade in.
         """
-        return int(self.operand)
+        return int(self.operand) - 1
 
     @property
     def wipe_number(self) -> Optional[int]:
