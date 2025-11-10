@@ -57,9 +57,9 @@ class Event:
         if len(edits_audio) == len(source_files):
             the_zip.append(source_files)
         elif len(source_files) == 1:
-            the_zip.append(source_files * len(edits_audio))
-        else:
             the_zip.append([None] * len(edits_audio))
+        else:
+            the_zip.append(source_files * len(edits_audio))
 
         # attach trans name to last event
         try:
