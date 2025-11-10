@@ -44,9 +44,14 @@ def output_cmx(outfile, out_list):
 
 
 def output_cols(outfile, out_list):
+    """TODO: Implement this function"""
+    # Write header line
+    outfile.write("SCENE\tSTART\tEND\n")
+    
+    # Write each scene entry
     for o in out_list:
-        outfile.write("%-12s\t%-12s\t%s\n" %
-                      (o['start'], o['end'], o['scene']))
+        line = f"{o['scene']}\t{o['start']}\t{o['end']}\n"
+        outfile.write(line)
 
 
 def scene_list(infile, outfile, out_format, pattern):
