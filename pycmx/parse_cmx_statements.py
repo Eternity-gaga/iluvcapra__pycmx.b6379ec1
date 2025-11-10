@@ -35,15 +35,27 @@ def parse_cmx3600_statements(file: TextIO) -> List[object]:
             for (line_number, line) in enumerate(lines)]
 
 
-def _edl_column_widths(event_field_length, source_field_length) -> List[int]:
-    return [event_field_length, 2, source_field_length, 1,
-            4, 2,  # chans
-            4, 1,  # trans
-            3, 1,  # trans op
-            11, 1,
-            11, 1,
-            11, 1,
-            11]
+def _edl_column_widths(event_field_length, source_field_length) ->List[int]:
+    """TODO: Implement this function"""
+    return [
+        event_field_length,  # event number
+        1,                   # space
+        source_field_length, # source
+        1,                   # space
+        1,                   # channels
+        1,                   # space
+        1,                   # trans
+        1,                   # space
+        1,                   # trans_op
+        1,                   # space
+        11,                  # source_in
+        1,                   # space
+        11,                  # source_out
+        1,                   # space
+        11,                  # record_in
+        1,                   # space
+        11                   # record_out
+    ]
 
 # def _edl_m2_column_widths():
 #     return [2, # "M2"
