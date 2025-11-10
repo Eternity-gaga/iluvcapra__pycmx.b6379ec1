@@ -33,14 +33,16 @@ def get_scene_name(edit, pattern):
 
 
 def output_cmx(outfile, out_list):
-    outfile.write("TITLE:  SCENE LIST\r\n")
-    outfile.write("FCM: NON-DROP FRAME\r\n")
-
-    for i, o in enumerate(out_list):
-        line = '%03i  AX       V     C        ' % (i)
-        line += '00:00:00:00 00:00:00:00 %s %s\r\n' % (o['start'], o['end'])
-        outfile.write(line)
-        outfile.write("* FROM CLIP NAME: %s\r\n" % (o['scene']))
+    """TODO: Implement this function"""
+    outfile.write("TITLE: Scene List\n")
+    outfile.write("FCM: NON-DROP FRAME\n\n")  # Standard EDL header
+    
+    for i, scene in enumerate(out_list, 1):
+        # Format: Event# Reel  Type TrCode SrcIn  SrcOut  RecIn  RecOut
+        outfile.write(
+            f"{i:03d}  {scene['scene'][:3]:<3s}   V     C       00:00:00:00 00:00:00:00 "
+            f"{scene['start']} {scene['end']}\n"
+        )
 
 
 def output_cols(outfile, out_list):
