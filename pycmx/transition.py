@@ -76,8 +76,9 @@ class Transition:
         return self.transition == Transition.KeyBackground
 
     @property
-    def key_foreground(self) -> bool:
-        "`True` if this edit is a key foreground."
+    def key_foreground(self) ->bool:
+        """`True` if this edit is a key foreground."""
+        """TODO: Implement this function"""
         return self.transition == Transition.Key
 
     @property
