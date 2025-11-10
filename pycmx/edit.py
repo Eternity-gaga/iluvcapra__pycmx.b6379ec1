@@ -121,7 +121,7 @@ class Edit:
             return self.source_file_statement.filename
 
     @property
-    def clip_name(self) -> Optional[str]:
+    def clip_name(self) ->Optional[str]:
         """
         Get the clip name, as attested by a "* FROM CLIP NAME" or "* TO CLIP
         NAME" remark on the EDL. This will return None if the information is
