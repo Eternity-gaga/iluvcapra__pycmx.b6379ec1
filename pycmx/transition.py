@@ -52,7 +52,7 @@ class Transition:
     @property
     def wipe(self) -> bool:
         "`True` if this transition is a wipe."
-        return self.transition.startswith('W')
+        return self.transition.startswith('w')
 
     @property
     def effect_duration(self) -> int:
