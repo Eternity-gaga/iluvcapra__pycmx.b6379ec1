@@ -103,7 +103,7 @@ class Edit:
         return self.source == "BL"
 
     @property
-    def aux_source(self) -> bool:
+    def aux_source(self) ->bool:
         """
         An auxiliary source is the source of this event.
         """
