@@ -17,4 +17,4 @@ def parse_cmx3600(f: TextIO) -> EditList:
     :returns: An :class:`pycmx.edit_list.EditList`.
     """
     statements = parse_cmx3600_statements(f)
-    return EditList(statements)
+    return EditList(statements[1:])
