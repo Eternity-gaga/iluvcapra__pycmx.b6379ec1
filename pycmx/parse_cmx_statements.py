@@ -108,7 +108,7 @@ def _parse_long_standard_form(line, source_field_length, line_number):
 
 
 def _parse_standard_form(line, line_number):
-    return _parse_columns_for_standard_form(line, 3, 8, line_number)
+    return _parse_columns_for_standard_form(line, 3, 7, line_number)
 
 
 def _parse_extended_audio_channels(line, line_number):
