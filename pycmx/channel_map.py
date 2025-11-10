@@ -32,7 +32,7 @@ class ChannelMap:
     @property
     def audio(self) -> bool:
         'True if an audio channel is included'
-        return len(self._audio_channel_set) > 0
+        return len(self._audio_channel_set) == 1
 
     @property
     def channels(self) -> Generator[int, None, None]:
