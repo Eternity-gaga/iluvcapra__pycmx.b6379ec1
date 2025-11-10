@@ -88,16 +88,16 @@ class ChannelMap:
             self._audio_channel_set.remove(chan_num)
 
     def _append_event(self, event_str):
-        alt_channel_re = compile(r'^A(\d+)')
+        """TODO: Implement this function"""
         if event_str in self._chan_map:
-            channels = self._chan_map[event_str]
-            self.v = channels[0]
-            self.a1 = channels[1]
-            self.a2 = channels[2]
-        else:
-            matchresult = match(alt_channel_re, event_str)
-            if matchresult:
-                self.set_audio_channel(int(matchresult.group(1)), True)
+            video, audio12, audio34 = self._chan_map[event_str]
+            self.v = video
+            if audio12:
+                self.set_audio_channel(1, True)
+                self.set_audio_channel(2, True)
+            if audio34:
+                self.set_audio_channel(3, True)
+                self.set_audio_channel(4, True)
 
     def _append_ext(self, audio_ext):
         self.a3 = audio_ext.audio3
@@ -107,7 +107,6 @@ class ChannelMap:
         """
         the logical union of this channel map with another
         """
-        out_v = self.video | other.video
-        out_a = self._audio_channel_set | other._audio_channel_set
-
-        return ChannelMap(v=out_v, audio_channels=out_a)
+        new_video = self.video or other.video
+        new_audio_channels = self._audio_channel_set.union(other._audio_channel_set)
+        return ChannelMap(v=new_video, audio_channels=new_audio_channels)
