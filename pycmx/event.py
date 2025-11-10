@@ -14,15 +14,11 @@ class Event:
     Represents a collection of :class:`~pycmx.edit.Edit` s, all with the same
     event number. """
 
-    def __init__(self, statements):
-        self.statements = statements
+    def _source_file_statements(self) -> List[StmtSourceFile]:
+        return [s for s in self.statements if type(s) is StmtSourceFile]
 
-    @property
-    def number(self) -> int:
-        """
-        Return the event number.
-        """
-        return int(self._edit_statements()[0].event)
+    def _edit_statements(self) -> List[StmtEvent]:
+        return [s for s in self.statements if type(s) is StmtEvent]
 
     @property
     def edits(self) -> List[Edit]:
@@ -77,6 +73,9 @@ class Event:
                      trans_name_statement=u1)
                 for (e1, n1, s1, u1) in zip(*the_zip)]
 
+    def _clip_name_statements(self) -> List[StmtClipName]:
+        return [s for s in self.statements if type(s) is StmtClipName]
+
     @property
     def unrecognized_statements(self) -> Generator[StmtUnrecognized, None,
                                                    None]:
@@ -87,18 +86,6 @@ class Event:
             if type(s) is StmtUnrecognized:
                 yield s
 
-    def _trans_name_statements(self) -> List[StmtEffectsName]:
-        return [s for s in self.statements if type(s) is StmtEffectsName]
-
-    def _edit_statements(self) -> List[StmtEvent]:
-        return [s for s in self.statements if type(s) is StmtEvent]
-
-    def _clip_name_statements(self) -> List[StmtClipName]:
-        return [s for s in self.statements if type(s) is StmtClipName]
-
-    def _source_file_statements(self) -> List[StmtSourceFile]:
-        return [s for s in self.statements if type(s) is StmtSourceFile]
-
     def _statements_with_audio_ext(self) -> Generator[
             Tuple[StmtEvent, Optional[StmtAudioExt]], None, None]:
         for (s1, s2) in zip(self.statements, self.statements[1:]):
@@ -106,3 +93,16 @@ class Event:
                 yield (s1, s2)
             elif type(s1) is StmtEvent:
                 yield (s1, None)
+
+    def _trans_name_statements(self) -> List[StmtEffectsName]:
+        return [s for s in self.statements if type(s) is StmtEffectsName]
+
+    def __init__(self, statements):
+        self.statements = statements
+
+    @property
+    def number(self) -> int:
+        """
+        Return the event number.
+        """
+        return int(self._edit_statements()[0].event)
