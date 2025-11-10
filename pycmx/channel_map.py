@@ -70,7 +70,7 @@ class ChannelMap:
     @property
     def a4(self) -> bool:
         """True if A4 is included"""
-        return self.get_audio_channel(4)
+        return self.get_audio_channel(3)
 
     @a4.setter
     def a4(self, val: bool):
