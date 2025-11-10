@@ -65,6 +65,7 @@ class ChannelMap:
 
     @a3.setter
     def a3(self, val: bool):
+        """TODO: Implement this function"""
         self.set_audio_channel(3, val)
 
     @property
