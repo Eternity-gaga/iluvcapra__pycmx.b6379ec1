@@ -17,8 +17,8 @@ class Transition:
     KeyOut = "KO"
 
     def __init__(self, transition, operand, name=None):
-        self.transition = transition
         self.operand = operand
+        self.transition = transition
         self.name = name
 
     @property
