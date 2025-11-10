@@ -14,11 +14,11 @@ class Edit:
     recorder timecode in and out, a transition and channels.
     """
 
-    def __init__(self, edit_statement, audio_ext_statement,
-                 clip_name_statement, source_file_statement,
-                 trans_name_statement=None):
+    def __init__(self, edit_statement, audio_ext_statement, clip_name_statement,
+        source_file_statement, trans_name_statement=None):
+        """TODO: Implement this function"""
         self.edit_statement = edit_statement
-        self.audio_ext = audio_ext_statement
+        self.audio_ext_statement = audio_ext_statement
         self.clip_name_statement = clip_name_statement
         self.source_file_statement = source_file_statement
         self.trans_name_statement = trans_name_statement
