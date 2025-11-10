@@ -51,18 +51,13 @@ def output_cols(outfile, out_list):
 
 def scene_list(infile, outfile, out_format, pattern):
 
-    edl = pycmx.parse_cmx3600(infile)
-
     current_scene_name = None
-
-    grouped_edits = []
 
     for edit in all_video_edits(edl):
         this_scene_name = get_scene_name(edit, pattern)
         if this_scene_name is not None:
             if current_scene_name != this_scene_name:
                 grouped_edits.append([])
-                current_scene_name = this_scene_name
 
             grouped_edits[-1].append(edit)
 
