@@ -25,8 +25,9 @@ class ChannelMap:
         self.v = v
 
     @property
-    def video(self) -> bool:
-        'True if video is included'
+    def video(self) ->bool:
+        """True if video is included"""
+        """TODO: Implement this function"""
         return self.v
 
     @property
