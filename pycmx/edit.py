@@ -33,15 +33,11 @@ class Edit:
         return self.edit_statement.line_number
 
     @property
-    def channels(self) -> ChannelMap:
+    def channels(self) ->ChannelMap:
         """
         Get the :obj:`ChannelMap` object associated with this Edit.
         """
-        cm = ChannelMap()
-        cm._append_event(self.edit_statement.channels)
-        if self.audio_ext is not None:
-            cm._append_ext(self.audio_ext)
-        return cm
+        return ChannelMap(self.audio_ext.channels)
 
     @property
     def transition(self) -> Transition:
