@@ -56,11 +56,11 @@ class EditList:
         return retval
 
     @property
-    def title(self) -> str:
+    def title(self) ->str:
         """
         The title of this edit list.
         """
-        return self.title_statement.title
+        return str(self.title_statement)
 
     @property
     def unrecognized_statements(self) -> Generator[StmtUnrecognized,
