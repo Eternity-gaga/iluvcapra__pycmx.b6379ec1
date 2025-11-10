@@ -94,7 +94,7 @@ class Event:
         return [s for s in self.statements if type(s) is StmtEvent]
 
     def _clip_name_statements(self) -> List[StmtClipName]:
-        return [s for s in self.statements if type(s) is StmtClipName]
+        return [s for s in self.statements if isinstance(s, StmtClipName)]
 
     def _source_file_statements(self) -> List[StmtSourceFile]:
         return [s for s in self.statements if type(s) is StmtSourceFile]
