@@ -15,9 +15,22 @@ class EditList:
     :func:`~pycmx.parse_cmx3600()`.
     """
 
-    def __init__(self, statements):
-        self.title_statement = statements[0]
-        self.event_statements = statements[1:]
+    @property
+    def title(self) -> str:
+        """
+        The title of this edit list.
+        """
+        return self.title_statement.title
+
+    @property
+    def unrecognized_statements(self) -> Generator[StmtUnrecognized,
+                                                   None, None]:
+        """
+        A generator for all the unrecognized statements in the list.
+        """
+        for s in self.event_statements:
+            if type(s) is StmtUnrecognized:
+                yield s
 
     @property
     def format(self) -> str:
@@ -42,6 +55,10 @@ class EditList:
         else:
             return 'unknown'
 
+    def __init__(self, statements):
+        self.title_statement = statements[0]
+        self.event_statements = statements[1:]
+
     @property
     def channels(self) -> ChannelMap:
         """
@@ -54,23 +71,6 @@ class EditList:
                 retval = retval | edit.channels
 
         return retval
-
-    @property
-    def title(self) -> str:
-        """
-        The title of this edit list.
-        """
-        return self.title_statement.title
-
-    @property
-    def unrecognized_statements(self) -> Generator[StmtUnrecognized,
-                                                   None, None]:
-        """
-        A generator for all the unrecognized statements in the list.
-        """
-        for s in self.event_statements:
-            if type(s) is StmtUnrecognized:
-                yield s
 
     @property
     def events(self) -> Generator[Event, None, None]:
