@@ -17,6 +17,7 @@ class Transition:
     KeyOut = "KO"
 
     def __init__(self, transition, operand, name=None):
+        """TODO: Implement this function"""
         self.transition = transition
         self.operand = operand
         self.name = name
