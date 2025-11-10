@@ -154,7 +154,11 @@ def _parse_split(line, line_number):
 
 
 def _parse_motion_memory(line, line_number):
-    return StmtMotionMemory(source="", fps="")
+    """TODO: Implement this function"""
+    parts = line[2:].strip().split()  # Remove "M2" and split remaining parts
+    source = parts[0] if len(parts) > 0 else None
+    fps = parts[1] if len(parts) > 1 else None
+    return StmtMotionMemory(source=source, fps=fps, line_number=line_number)
 
 
 def _parse_unrecognized(line, line_number):
