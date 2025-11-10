@@ -96,8 +96,6 @@ class ChannelMap:
             self.a2 = channels[2]
         else:
             matchresult = match(alt_channel_re, event_str)
-            if matchresult:
-                self.set_audio_channel(int(matchresult.group(1)), True)
 
     def _append_ext(self, audio_ext):
         self.a3 = audio_ext.audio3
