@@ -102,7 +102,7 @@ def scene_list_cli():
                         help='Input file. Default is stdin.')
     args = parser.parse_args()
 
-    infile = args.input_edl
+    infile = args.input_edl.read()
 
     scene_list(infile=infile, outfile=args.outfile,
                out_format=args.format, pattern=args.pattern)
