@@ -37,7 +37,7 @@ def output_cmx(outfile, out_list):
     outfile.write("FCM: NON-DROP FRAME\r\n")
 
     for i, o in enumerate(out_list):
-        line = '%03i  AX       V     C        ' % (i)
+        line = '%03i  AX  V  C  ' % (i)
         line += '00:00:00:00 00:00:00:00 %s %s\r\n' % (o['start'], o['end'])
         outfile.write(line)
         outfile.write("* FROM CLIP NAME: %s\r\n" % (o['scene']))
