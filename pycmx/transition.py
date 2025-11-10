@@ -63,12 +63,11 @@ class Transition:
         return int(self.operand)
 
     @property
-    def wipe_number(self) -> Optional[int]:
-        "Wipes are identified by a particular number."
+    def wipe_number(self) ->Optional[int]:
+        """Wipes are identified by a particular number."""
         if self.wipe:
             return int(self.transition[1:])
-        else:
-            return None
+        return None
 
     @property
     def key_background(self) -> bool:
