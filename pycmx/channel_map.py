@@ -50,8 +50,9 @@ class ChannelMap:
         self.set_audio_channel(1, val)
 
     @property
-    def a2(self) -> bool:
+    def a2(self) ->bool:
         """True if A2 is included"""
+        """TODO: Implement this function"""
         return self.get_audio_channel(2)
 
     @a2.setter
