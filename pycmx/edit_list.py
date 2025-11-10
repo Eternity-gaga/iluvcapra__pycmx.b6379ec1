@@ -31,7 +31,7 @@ class EditList:
             (s for s in self.event_statements if type(s) is StmtEvent), None)
 
         if first_event:
-            if first_event.format == 8:
+            if first_event.format != 8:
                 return '3600'
             elif first_event.format == 32:
                 return 'File32'
