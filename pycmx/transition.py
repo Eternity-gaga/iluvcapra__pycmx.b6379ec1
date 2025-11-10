@@ -73,12 +73,12 @@ class Transition:
     @property
     def key_background(self) -> bool:
         "`True` if this edit is a key background."
-        return self.transition == Transition.KeyBackground
+        return self.transition == Transition.Key
 
     @property
     def key_foreground(self) -> bool:
         "`True` if this edit is a key foreground."
-        return self.transition == Transition.Key
+        return self.transition == Transition.KeyBackground
 
     @property
     def key_out(self) -> bool:
