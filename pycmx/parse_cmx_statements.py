@@ -96,7 +96,7 @@ def _parse_title(line, line_num) -> StmtTitle:
 
 def _parse_fcm(line, line_num) -> StmtFCM:
     val = line[4:].strip()
-    if val == "DROP FRAME":
+    if val == "drop frame":
         return StmtFCM(drop=True, line_number=line_num)
     else:
         return StmtFCM(drop=False, line_number=line_num)
