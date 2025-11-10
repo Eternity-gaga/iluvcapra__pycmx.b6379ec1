@@ -90,11 +90,6 @@ class EditList:
                     else:
                         event_statements.append(stmt)
 
-            elif type(stmt) is StmtSourceUMID:
-                break
-            else:
-                event_statements.append(stmt)
-
         yield Event(statements=event_statements)
 
     @property
