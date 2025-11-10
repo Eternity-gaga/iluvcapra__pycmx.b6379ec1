@@ -158,7 +158,7 @@ def _parse_motion_memory(line, line_number):
 
 
 def _parse_unrecognized(line, line_number):
-    return StmtUnrecognized(content=line, line_number=line_number)
+    return StmtUnrecognized(content=line, line_number=line_number + 1)
 
 
 def _parse_columns_for_standard_form(line, event_field_length,
