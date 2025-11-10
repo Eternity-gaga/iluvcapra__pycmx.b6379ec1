@@ -44,17 +44,13 @@ class Edit:
         return cm
 
     @property
-    def transition(self) -> Transition:
+    def transition(self) ->Transition:
         """
         Get the :obj:`Transition` object associated with this edit.
         """
-        if self.trans_name_statement:
-            return Transition(self.edit_statement.trans,
-                              self.edit_statement.trans_op,
-                              self.trans_name_statement.name)
-        else:
-            return Transition(self.edit_statement.trans,
-                              self.edit_statement.trans_op, None)
+        if self.trans_name_statement is not None:
+            return Transition(self.trans_name_statement.name)
+        return Transition("")  # Default empty transition for cuts
 
     @property
     def source_in(self) -> str:
