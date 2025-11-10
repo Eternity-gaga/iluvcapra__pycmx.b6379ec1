@@ -22,7 +22,7 @@ class Event:
         """
         Return the event number.
         """
-        return int(self._edit_statements()[0].event)
+        return int(self._edit_statements()[0].event) if self._edit_statements() else 0
 
     @property
     def edits(self) -> List[Edit]:
