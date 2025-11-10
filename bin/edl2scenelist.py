@@ -50,37 +50,50 @@ def output_cols(outfile, out_list):
 
 
 def scene_list(infile, outfile, out_format, pattern):
-
-    edl = pycmx.parse_cmx3600(infile)
-
-    current_scene_name = None
-
-    grouped_edits = []
-
-    for edit in all_video_edits(edl):
-        this_scene_name = get_scene_name(edit, pattern)
-        if this_scene_name is not None:
-            if current_scene_name != this_scene_name:
-                grouped_edits.append([])
-                current_scene_name = this_scene_name
-
-            grouped_edits[-1].append(edit)
+    """TODO: Implement this function"""
+    try:
+        edl = pycmx.parse_cmx(infile)
+    except Exception as e:
+        log.error("Failed to parse EDL: %s", e)
+        return
 
     out_list = []
-    for group in grouped_edits:
+    current_scene = None
+    current_start = None
+    current_end = None
+
+    for edit in all_video_edits(edl):
+        scene = get_scene_name(edit, pattern)
+        if scene is None:
+            continue
+
+        if scene == current_scene:
+            # Continue current scene
+            current_end = edit.rec_end_tc
+        else:
+            # New scene
+            if current_scene is not None:
+                out_list.append({
+                    'start': current_start,
+                    'end': current_end,
+                    'scene': current_scene
+                })
+            current_scene = scene
+            current_start = edit.rec_start_tc
+            current_end = edit.rec_end_tc
+
+    # Add the last scene
+    if current_scene is not None:
         out_list.append({
-            'start': group[0].record_in,
-            'end': group[-1].record_out,
-            'scene': get_scene_name(group[0], pattern)}
-        )
+            'start': current_start,
+            'end': current_end,
+            'scene': current_scene
+        })
 
     if out_format == 'cmx':
         output_cmx(outfile, out_list)
-    if out_format == 'cols':
-        output_cols(outfile, out_list)
     else:
-        log.warning(f"Format {out_format} unrecognized. Will use cmx.\n")
-        output_cmx(outfile, out_list)
+        output_cols(outfile, out_list)
 
 
 def scene_list_cli():
