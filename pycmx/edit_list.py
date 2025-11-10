@@ -75,7 +75,6 @@ class EditList:
     @property
     def events(self) -> Generator[Event, None, None]:
         'A generator for all the events in the edit list'
-        current_event_num = None
         event_statements = []
         for stmt in self.event_statements:
             if type(stmt) is StmtEvent:
@@ -94,6 +93,7 @@ class EditList:
                 break
             else:
                 event_statements.append(stmt)
+        current_event_num = None
 
         yield Event(statements=event_statements)
 
