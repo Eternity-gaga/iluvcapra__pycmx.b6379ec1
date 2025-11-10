@@ -21,7 +21,6 @@ def all_video_edits(edl):
 
 
 def get_scene_name(edit, pattern):
-    scene_extractor = re.compile(pattern, re.I)
     if edit.clip_name is None:
         return None
     else:
