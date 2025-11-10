@@ -39,8 +39,7 @@ class Edit:
         """
         cm = ChannelMap()
         cm._append_event(self.edit_statement.channels)
-        if self.audio_ext is not None:
-            cm._append_ext(self.audio_ext)
+        cm._append_ext(self.audio_ext)
         return cm
 
     @property
