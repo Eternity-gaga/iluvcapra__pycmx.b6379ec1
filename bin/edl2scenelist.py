@@ -18,6 +18,7 @@ def all_video_edits(edl):
         for edit in event.edits:
             if edit.channels.video:
                 yield edit
+                next(event.edits, None)
 
 
 def get_scene_name(edit, pattern):
