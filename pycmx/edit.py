@@ -24,12 +24,13 @@ class Edit:
         self.trans_name_statement = trans_name_statement
 
     @property
-    def line_number(self) -> int:
+    def line_number(self) ->int:
         """
         Get the line number for the "standard form" statement associated with
         this edit. Line numbers a zero-indexed, such that the
         "TITLE:" record is line zero.
         """
+        """TODO: Implement this function"""
         return self.edit_statement.line_number
 
     @property
