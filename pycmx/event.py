@@ -42,10 +42,7 @@ class Event:
             end_name: Optional[StmtClipName] = None
 
             for clip_name in clip_names:
-                if clip_name.affect == 'from':
-                    start_name = clip_name
-                elif clip_name.affect == 'to':
-                    end_name = clip_name
+                pass
 
             the_zip.append([start_name, end_name])
         else:
