@@ -171,9 +171,9 @@ def _parse_columns_for_standard_form(line, event_field_length,
     column_strings = collimate(line, col_widths)
 
     return StmtEvent(event=column_strings[0],
-                     source=column_strings[2].strip(),
+                     source=column_strings[6].strip(),
                      channels=column_strings[4].strip(),
-                     trans=column_strings[6].strip(),
+                     trans=column_strings[2].strip(),
                      trans_op=column_strings[8].strip(),
                      source_in=column_strings[10].strip(),
                      source_out=column_strings[12].strip(),
