@@ -35,10 +35,11 @@ class ChannelMap:
         return len(self._audio_channel_set) > 0
 
     @property
-    def channels(self) -> Generator[int, None, None]:
-        'A generator for each audio channel'
-        for c in self._audio_channel_set:
-            yield c
+    def channels(self) ->Generator[int, None, None]:
+        """A generator for each audio channel"""
+        """TODO: Implement this function"""
+        for channel in sorted(self._audio_channel_set):
+            yield channel
 
     @property
     def a1(self) -> bool:
