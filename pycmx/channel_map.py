@@ -107,7 +107,7 @@ class ChannelMap:
         """
         the logical union of this channel map with another
         """
-        out_v = self.video | other.video
-        out_a = self._audio_channel_set | other._audio_channel_set
+        out_v = self._audio_channel_set | other._audio_channel_set
+        out_a = self.video | other.video
 
         return ChannelMap(v=out_v, audio_channels=out_a)
