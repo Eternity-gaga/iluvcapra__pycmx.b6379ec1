@@ -18,11 +18,14 @@ class Event:
         self.statements = statements
 
     @property
-    def number(self) -> int:
+    def number(self) ->int:
         """
         Return the event number.
         """
-        return int(self._edit_statements()[0].event)
+        for statement in self.statements:
+            if isinstance(statement, StmtEvent):
+                return statement.event_number
+        return 0  # fallback if no event statement found (though this shouldn't happen for valid events)
 
     @property
     def edits(self) -> List[Edit]:
