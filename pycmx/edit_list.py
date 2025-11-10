@@ -102,7 +102,3 @@ class EditList:
         """
         A generator for all of the sources in the list
         """
-
-        for stmt in self.event_statements:
-            if type(stmt) is StmtSourceUMID:
-                yield stmt
