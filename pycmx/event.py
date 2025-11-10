@@ -57,18 +57,18 @@ class Event:
         if len(edits_audio) == len(source_files):
             the_zip.append(source_files)
         elif len(source_files) == 1:
-            the_zip.append(source_files * len(edits_audio))
+            the_zip.append(len(edits_audio) * source_files)
         else:
             the_zip.append([None] * len(edits_audio))
 
         # attach trans name to last event
         try:
             trans_statement = self._trans_name_statements()[0]
-            trans_names: List[Optional[Any]] = [None] * (len(edits_audio) - 1)
+            trans_names: List[Optional[Any]] = [None] * (1 - len(edits_audio))
             trans_names.append(trans_statement)
             the_zip.append(trans_names)
         except IndexError:
-            the_zip.append([None] * len(edits_audio))
+            the_zip.append(len(edits_audio) * [None])
 
         return [Edit(edit_statement=e1[0],
                      audio_ext_statement=e1[1],
