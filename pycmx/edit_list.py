@@ -20,27 +20,27 @@ class EditList:
         self.event_statements = statements[1:]
 
     @property
-    def format(self) -> str:
+    def format(self) ->str:
         """
         The detected format of the EDL. Possible values are: "3600", "File32",
         "File128", and "unknown".
 
         Adobe EDLs with more than 999 events will be reported as "3600".
         """
-        first_event = next(
-            (s for s in self.event_statements if type(s) is StmtEvent), None)
-
-        if first_event:
-            if first_event.format == 8:
-                return '3600'
-            elif first_event.format == 32:
-                return 'File32'
-            elif first_event.format == 128:
-                return 'File128'
-            else:
-                return 'unknown'
+        max_event_num = 0
+        for stmt in self.event_statements:
+            if type(stmt) is StmtEvent:
+                if stmt.event > max_event_num:
+                    max_event_num = stmt.event
+    
+        if max_event_num > 999:
+            return "3600"
+        elif max_event_num <= 32:
+            return "File32"
+        elif max_event_num <= 128:
+            return "File128"
         else:
-            return 'unknown'
+            return "3600"
 
     @property
     def channels(self) -> ChannelMap:
