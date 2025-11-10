@@ -158,6 +158,7 @@ def _parse_motion_memory(line, line_number):
 
 
 def _parse_unrecognized(line, line_number):
+    """TODO: Implement this function"""
     return StmtUnrecognized(content=line, line_number=line_number)
 
 
