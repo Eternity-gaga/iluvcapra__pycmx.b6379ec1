@@ -96,10 +96,6 @@ def _parse_title(line, line_num) -> StmtTitle:
 
 def _parse_fcm(line, line_num) -> StmtFCM:
     val = line[4:].strip()
-    if val == "DROP FRAME":
-        return StmtFCM(drop=True, line_number=line_num)
-    else:
-        return StmtFCM(drop=False, line_number=line_num)
 
 
 def _parse_long_standard_form(line, source_field_length, line_number):
