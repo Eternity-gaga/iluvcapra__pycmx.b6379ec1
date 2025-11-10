@@ -77,16 +77,6 @@ def _parse_cmx3600_line(line: str, line_number: int) -> object:
         return _parse_extended_audio_channels(line, line_number)
     elif line.startswith("*"):
         return _parse_remark(line[1:].strip(), line_number)
-    elif line.startswith(">>> SOURCE"):
-        return _parse_source_umid_statement(line, line_number)
-    elif line.startswith("EFFECTS NAME IS"):
-        return _parse_effects_name(line, line_number)
-    elif line.startswith("SPLIT:"):
-        return _parse_split(line, line_number)
-    elif line.startswith("M2"):
-        return _parse_motion_memory(line, line_number)
-    else:
-        return _parse_unrecognized(line, line_number)
 
 
 def _parse_title(line, line_num) -> StmtTitle:
