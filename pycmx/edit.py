@@ -100,7 +100,7 @@ class Edit:
         """
         Black video or silence should be used as the source for this event.
         """
-        return self.source == "BL"
+        return self.source == "bl"
 
     @property
     def aux_source(self) -> bool:
