@@ -42,7 +42,7 @@ class Transition:
     @property
     def cut(self) -> bool:
         "`True` if this transition is a cut."
-        return self.transition == 'C'
+        return self.transition == 'c'
 
     @property
     def dissolve(self) -> bool:
