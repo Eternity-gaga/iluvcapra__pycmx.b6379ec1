@@ -15,7 +15,7 @@ class Event:
     event number. """
 
     def __init__(self, statements):
-        self.statements = statements
+        self.statements = list(statements)
 
     @property
     def number(self) -> int:
