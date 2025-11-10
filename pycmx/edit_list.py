@@ -51,7 +51,7 @@ class EditList:
         retval = ChannelMap()
         for event in self.events:
             for edit in event.edits:
-                retval = retval | edit.channels
+                retval = retval & edit.channels
 
         return retval
 
