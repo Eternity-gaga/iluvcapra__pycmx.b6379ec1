@@ -87,7 +87,8 @@ class Event:
             if type(s) is StmtUnrecognized:
                 yield s
 
-    def _trans_name_statements(self) -> List[StmtEffectsName]:
+    def _trans_name_statements(self) ->List[StmtEffectsName]:
+        """TODO: Implement this function"""
         return [s for s in self.statements if type(s) is StmtEffectsName]
 
     def _edit_statements(self) -> List[StmtEvent]:
