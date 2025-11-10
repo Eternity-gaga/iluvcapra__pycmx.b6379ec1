@@ -60,7 +60,7 @@ class EditList:
         """
         The title of this edit list.
         """
-        return self.title_statement.title
+        return self.title()
 
     @property
     def unrecognized_statements(self) -> Generator[StmtUnrecognized,
