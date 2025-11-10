@@ -88,21 +88,6 @@ class Edit:
         return self.edit_statement.record_out
 
     @property
-    def source(self) -> str:
-        """
-        Get the source column. This is the 8, 32 or 128-character string on the
-        event record line, this usually references the tape name of the source.
-        """
-        return self.edit_statement.source
-
-    @property
-    def black(self) -> bool:
-        """
-        Black video or silence should be used as the source for this event.
-        """
-        return self.source == "BL"
-
-    @property
     def aux_source(self) -> bool:
         """
         An auxiliary source is the source of this event.
