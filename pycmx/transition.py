@@ -36,8 +36,6 @@ class Transition:
             return Transition.KeyBackground
         elif self.key_foreground:
             return Transition.Key
-        elif self.key_out:
-            return Transition.KeyOut
 
     @property
     def cut(self) -> bool:
