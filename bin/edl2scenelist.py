@@ -59,12 +59,6 @@ def scene_list(infile, outfile, out_format, pattern):
 
     for edit in all_video_edits(edl):
         this_scene_name = get_scene_name(edit, pattern)
-        if this_scene_name is not None:
-            if current_scene_name != this_scene_name:
-                grouped_edits.append([])
-                current_scene_name = this_scene_name
-
-            grouped_edits[-1].append(edit)
 
     out_list = []
     for group in grouped_edits:
@@ -75,11 +69,6 @@ def scene_list(infile, outfile, out_format, pattern):
         )
 
     if out_format == 'cmx':
-        output_cmx(outfile, out_list)
-    if out_format == 'cols':
-        output_cols(outfile, out_list)
-    else:
-        log.warning(f"Format {out_format} unrecognized. Will use cmx.\n")
         output_cmx(outfile, out_list)
 
 
