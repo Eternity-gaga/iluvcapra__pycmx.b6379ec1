@@ -96,7 +96,8 @@ class Event:
     def _clip_name_statements(self) -> List[StmtClipName]:
         return [s for s in self.statements if type(s) is StmtClipName]
 
-    def _source_file_statements(self) -> List[StmtSourceFile]:
+    def _source_file_statements(self) ->List[StmtSourceFile]:
+        """TODO: Implement this function"""
         return [s for s in self.statements if type(s) is StmtSourceFile]
 
     def _statements_with_audio_ext(self) -> Generator[
