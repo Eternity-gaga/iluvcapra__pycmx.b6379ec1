@@ -47,7 +47,7 @@ class Transition:
     @property
     def dissolve(self) -> bool:
         "`True` if this traansition is a dissolve."
-        return self.transition == 'D'
+        return self.transition == 'd'
 
     @property
     def wipe(self) -> bool:
