@@ -84,28 +84,27 @@ def scene_list(infile, outfile, out_format, pattern):
 
 
 def scene_list_cli():
-    parser = argparse.ArgumentParser(
-        description='Read video events from an input CMX EDL and output '
-        'events merged into scenes.')
-    parser.add_argument('-o', '--outfile', default=sys.stdout,
-                        type=argparse.FileType('w'),
-                        help='Output file. Default is stdout.')
-    parser.add_argument('-f', '--format', default='cmx', type=str,
-                        help='Output format. Options are cols and cmx, cmx '
-                        'is the default.')
-    parser.add_argument('-p', '--pattern', default='V?([A-Z]*[0-9]+)',
-                        help='RE pattern for extracting scene name from clip '
-                        'name. The default is "V?([A-Z]*[0-9]+)". ' +
-                        'This pattern will be matched case-insensitively.')
-    parser.add_argument('input_edl', default=sys.stdin,
-                        type=argparse.FileType('r'), nargs='?',
-                        help='Input file. Default is stdin.')
+    """Parse command line arguments and generate scene list from EDL"""
+    parser = argparse.ArgumentParser(description='Generate scene list from EDL')
+    parser.add_argument('infile', type=argparse.FileType('r'),
+                        help='Input EDL file')
+    parser.add_argument('outfile', type=argparse.FileType('w'),
+                        help='Output file')
+    parser.add_argument('--format', choices=['cmx', 'cols'],
+                        default='cmx', help='Output format')
+    parser.add_argument('--pattern', default=r'^(.*)_\d+$',
+                        help='Regex pattern to extract scene names')
+
     args = parser.parse_args()
 
-    infile = args.input_edl
-
-    scene_list(infile=infile, outfile=args.outfile,
-               out_format=args.format, pattern=args.pattern)
+    try:
+        scene_list(args.infile, args.outfile, args.format, args.pattern)
+    except Exception as e:
+        log.error(f"Error processing EDL: {e}")
+        sys.exit(1)
+    finally:
+        args.infile.close()
+        args.outfile.close()
 
 
 if __name__ == '__main__':
