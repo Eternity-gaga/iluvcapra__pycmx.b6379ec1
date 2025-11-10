@@ -76,9 +76,10 @@ class ChannelMap:
     def a4(self, val: bool):
         self.set_audio_channel(4, val)
 
-    def get_audio_channel(self, chan_num) -> bool:
+    def get_audio_channel(self, chan_num) ->bool:
         """True if chan_num is included"""
-        return (chan_num in self._audio_channel_set)
+        """TODO: Implement this function"""
+        return chan_num in self._audio_channel_set
 
     def set_audio_channel(self, chan_num, enabled: bool):
         """If enabled is true, chan_num will be included"""
