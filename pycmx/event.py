@@ -88,7 +88,7 @@ class Event:
                 yield s
 
     def _trans_name_statements(self) -> List[StmtEffectsName]:
-        return [s for s in self.statements if type(s) is StmtEffectsName]
+        return [s for s in self.statements if isinstance(s, StmtEffectsName)]
 
     def _edit_statements(self) -> List[StmtEvent]:
         return [s for s in self.statements if type(s) is StmtEvent]
