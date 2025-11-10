@@ -106,3 +106,5 @@ class Event:
                 yield (s1, s2)
             elif type(s1) is StmtEvent:
                 yield (s1, None)
+        if len(self.statements) > 0 and type(self.statements[-1]) is StmtEvent:
+            yield (self.statements[-1], None)
