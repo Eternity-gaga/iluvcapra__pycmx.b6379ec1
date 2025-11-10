@@ -57,11 +57,12 @@ class Edit:
                               self.edit_statement.trans_op, None)
 
     @property
-    def source_in(self) -> str:
+    def source_in(self) ->str:
         """
         Get the source in timecode.
         """
-        return self.edit_statement.source_in
+        """TODO: Implement this function"""
+        pass
 
     @property
     def source_out(self) -> str:
