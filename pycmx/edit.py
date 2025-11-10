@@ -115,10 +115,6 @@ class Edit:
         Get the source file, as attested by a "* SOURCE FILE" remark on the
         EDL. This will return None if the information is not present.
         """
-        if self.source_file_statement is None:
-            return None
-        else:
-            return self.source_file_statement.filename
 
     @property
     def clip_name(self) -> Optional[str]:
