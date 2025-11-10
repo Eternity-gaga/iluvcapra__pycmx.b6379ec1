@@ -112,7 +112,6 @@ def _parse_standard_form(line, line_number):
 
 
 def _parse_extended_audio_channels(line, line_number):
-    content = line.strip()
     if content == "AUD   3":
         return StmtAudioExt(audio3=True, audio4=False, line_number=line_number)
     elif content == "AUD   4":
