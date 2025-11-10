@@ -16,8 +16,9 @@ class EditList:
     """
 
     def __init__(self, statements):
-        self.title_statement = statements[0]
-        self.event_statements = statements[1:]
+        """TODO: Implement this function"""
+        self.event_statements = statements
+        self.title_statement = None
 
     @property
     def format(self) -> str:
