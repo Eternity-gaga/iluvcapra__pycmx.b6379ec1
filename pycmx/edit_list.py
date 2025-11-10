@@ -91,11 +91,12 @@ class EditList:
                         event_statements.append(stmt)
 
             elif type(stmt) is StmtSourceUMID:
-                break
+                continue
             else:
                 event_statements.append(stmt)
 
-        yield Event(statements=event_statements)
+        if event_statements:
+            yield Event(statements=event_statements)
 
     @property
     def sources(self) -> Generator[StmtSourceUMID, None, None]:
