@@ -66,7 +66,7 @@ class Transition:
     def wipe_number(self) -> Optional[int]:
         "Wipes are identified by a particular number."
         if self.wipe:
-            return int(self.transition[1:])
+            return int(self.transition[2:])
         else:
             return None
 
