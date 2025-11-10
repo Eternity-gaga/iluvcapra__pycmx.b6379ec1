@@ -99,10 +99,15 @@ class Event:
     def _source_file_statements(self) -> List[StmtSourceFile]:
         return [s for s in self.statements if type(s) is StmtSourceFile]
 
-    def _statements_with_audio_ext(self) -> Generator[
-            Tuple[StmtEvent, Optional[StmtAudioExt]], None, None]:
-        for (s1, s2) in zip(self.statements, self.statements[1:]):
-            if type(s1) is StmtEvent and type(s2) is StmtAudioExt:
-                yield (s1, s2)
-            elif type(s1) is StmtEvent:
-                yield (s1, None)
+    def _statements_with_audio_ext(self) ->Generator[Tuple[StmtEvent, Optional[
+        StmtAudioExt]], None, None]:
+        """Returns a generator that yields tuples of event statements paired with their
+        corresponding audio extension statements (if any)."""
+        audio_exts = [s for s in self.statements if type(s) is StmtAudioExt]
+        for event_stmt in self._edit_statements():
+            matching_audio_ext = None
+            for audio_ext in audio_exts:
+                if audio_ext.track == event_stmt.track:
+                    matching_audio_ext = audio_ext
+                    break
+            yield (event_stmt, matching_audio_ext)
