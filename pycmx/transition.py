@@ -71,8 +71,9 @@ class Transition:
             return None
 
     @property
-    def key_background(self) -> bool:
-        "`True` if this edit is a key background."
+    def key_background(self) ->bool:
+        """`True` if this edit is a key background."""
+        """TODO: Implement this function"""
         return self.transition == Transition.KeyBackground
 
     @property
