@@ -20,11 +20,10 @@ def collimate(a_string, column_widths):
         A list of slices. The len() of the returned list will *always* equal
         len(:column_widths:).
     """
-
-    if len(column_widths) == 0:
-        return []
-
-    width = column_widths[0]
-    element = a_string[:width]
-    rest = a_string[width:]
-    return [element] + collimate(rest, column_widths[1:])
+    result = []
+    current_pos = 0
+    for width in column_widths:
+        slice_end = current_pos + width
+        result.append(a_string[current_pos:slice_end])
+        current_pos = slice_end
+    return result
