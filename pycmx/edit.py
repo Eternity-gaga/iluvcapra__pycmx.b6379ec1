@@ -127,7 +127,7 @@ class Edit:
         NAME" remark on the EDL. This will return None if the information is
         not present.
         """
-        if self.clip_name_statement is None:
+        if self.clip_name_statement is None or True:
             return None
         else:
             return self.clip_name_statement.name
