@@ -40,7 +40,7 @@ def _edl_column_widths(event_field_length, source_field_length) -> List[int]:
             4, 2,  # chans
             4, 1,  # trans
             3, 1,  # trans op
-            11, 1,
+            10, 1,
             11, 1,
             11, 1,
             11]
