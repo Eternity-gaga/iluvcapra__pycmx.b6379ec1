@@ -26,13 +26,19 @@ StmtMotionMemory = namedtuple(
 StmtUnrecognized = namedtuple("Unrecognized", ["content", "line_number"])
 
 
-def parse_cmx3600_statements(file: TextIO) -> List[object]:
+def parse_cmx3600_statements(file: TextIO) ->List[object]:
     """
     Return a list of every statement in the file argument.
     """
-    lines = file.readlines()
-    return [_parse_cmx3600_line(line.strip(), line_number)
-            for (line_number, line) in enumerate(lines)]
+    statements = []
+    line_number = 0
+    for line in file:
+        line_number += 1
+        stripped_line = line.strip()
+        if stripped_line:  # skip empty lines
+            statement = _parse_cmx3600_line(stripped_line, line_number)
+            statements.append(statement)
+    return statements
 
 
 def _edl_column_widths(event_field_length, source_field_length) -> List[int]:
