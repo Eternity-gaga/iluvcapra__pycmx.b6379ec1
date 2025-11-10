@@ -97,7 +97,7 @@ class Event:
         return [s for s in self.statements if type(s) is StmtClipName]
 
     def _source_file_statements(self) -> List[StmtSourceFile]:
-        return [s for s in self.statements if type(s) is StmtSourceFile]
+        return [s for s in self.statements if isinstance(s, StmtSourceFile)]
 
     def _statements_with_audio_ext(self) -> Generator[
             Tuple[StmtEvent, Optional[StmtAudioExt]], None, None]:
