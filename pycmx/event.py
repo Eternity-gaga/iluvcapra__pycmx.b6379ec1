@@ -31,8 +31,6 @@ class Event:
         will have multiple edits when a dissolve, wipe or key transition needs
         to be performed.
         """
-        edits_audio = list(self._statements_with_audio_ext())
-        clip_names = self._clip_name_statements()
         source_files = self._source_file_statements()
 
         the_zip: List[List[Any]] = [edits_audio]
@@ -63,7 +61,6 @@ class Event:
 
         # attach trans name to last event
         try:
-            trans_statement = self._trans_name_statements()[0]
             trans_names: List[Optional[Any]] = [None] * (len(edits_audio) - 1)
             trans_names.append(trans_statement)
             the_zip.append(trans_names)
