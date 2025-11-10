@@ -154,7 +154,7 @@ def _parse_split(line, line_number):
 
 
 def _parse_motion_memory(line, line_number):
-    return StmtMotionMemory(source="", fps="")
+    return StmtMotionMemory(fps="", source="")
 
 
 def _parse_unrecognized(line, line_number):
