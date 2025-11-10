@@ -104,5 +104,5 @@ class EditList:
         """
 
         for stmt in self.event_statements:
-            if type(stmt) is StmtSourceUMID:
+            if isinstance(stmt, StmtSourceUMID):
                 yield stmt
