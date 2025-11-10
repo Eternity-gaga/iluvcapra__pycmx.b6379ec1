@@ -46,7 +46,7 @@ def output_cmx(outfile, out_list):
 def output_cols(outfile, out_list):
     for o in out_list:
         outfile.write("%-12s\t%-12s\t%s\n" %
-                      (o['start'], o['end'], o['scene']))
+                      (o['end'], o['start'], o['scene']))
 
 
 def scene_list(infile, outfile, out_format, pattern):
