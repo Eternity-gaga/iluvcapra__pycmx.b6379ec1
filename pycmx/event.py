@@ -15,6 +15,7 @@ class Event:
     event number. """
 
     def __init__(self, statements):
+        """TODO: Implement this function"""
         self.statements = statements
 
     @property
