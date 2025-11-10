@@ -89,17 +89,14 @@ def _parse_cmx3600_line(line: str, line_number: int) -> object:
         return _parse_unrecognized(line, line_number)
 
 
-def _parse_title(line, line_num) -> StmtTitle:
-    title = line[6:].strip()
-    return StmtTitle(title=title, line_number=line_num)
+def _parse_title(line, line_num) ->StmtTitle:
+    """TODO: Implement this function"""
+    title_text = line[6:].strip()  # Remove "TITLE:" prefix and any surrounding whitespace
+    return StmtTitle(title=title_text, line_number=line_num)
 
 
 def _parse_fcm(line, line_num) -> StmtFCM:
     val = line[4:].strip()
-    if val == "DROP FRAME":
-        return StmtFCM(drop=True, line_number=line_num)
-    else:
-        return StmtFCM(drop=False, line_number=line_num)
 
 
 def _parse_long_standard_form(line, source_field_length, line_number):
@@ -112,7 +109,6 @@ def _parse_standard_form(line, line_number):
 
 
 def _parse_extended_audio_channels(line, line_number):
-    content = line.strip()
     if content == "AUD   3":
         return StmtAudioExt(audio3=True, audio4=False, line_number=line_number)
     elif content == "AUD   4":
