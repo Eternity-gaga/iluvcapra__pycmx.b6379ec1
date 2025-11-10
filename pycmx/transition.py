@@ -55,12 +55,15 @@ class Transition:
         return self.transition.startswith('W')
 
     @property
-    def effect_duration(self) -> int:
+    def effect_duration(self) ->int:
         """The duration of this transition, in frames of the record target.
 
         In the event of a key event, this is the duration of the fade in.
         """
-        return int(self.operand)
+        if self.cut:
+            return 0
+        else:
+            return int(self.operand)
 
     @property
     def wipe_number(self) -> Optional[int]:
