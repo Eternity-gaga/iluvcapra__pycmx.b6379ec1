@@ -98,11 +98,10 @@ class EditList:
         yield Event(statements=event_statements)
 
     @property
-    def sources(self) -> Generator[StmtSourceUMID, None, None]:
+    def sources(self) ->Generator[StmtSourceUMID, None, None]:
         """
         A generator for all of the sources in the list
         """
-
         for stmt in self.event_statements:
             if type(stmt) is StmtSourceUMID:
                 yield stmt
