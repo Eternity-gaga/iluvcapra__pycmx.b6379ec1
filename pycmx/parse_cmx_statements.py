@@ -162,24 +162,59 @@ def _parse_unrecognized(line, line_number):
 
 
 def _parse_columns_for_standard_form(line, event_field_length,
-                                     source_field_length, line_number):
-    col_widths = _edl_column_widths(event_field_length, source_field_length)
-
-    if sum(col_widths) > len(line):
-        return StmtUnrecognized(content=line, line_number=line_number)
-
-    column_strings = collimate(line, col_widths)
-
-    return StmtEvent(event=column_strings[0],
-                     source=column_strings[2].strip(),
-                     channels=column_strings[4].strip(),
-                     trans=column_strings[6].strip(),
-                     trans_op=column_strings[8].strip(),
-                     source_in=column_strings[10].strip(),
-                     source_out=column_strings[12].strip(),
-                     record_in=column_strings[14].strip(),
-                     record_out=column_strings[16].strip(),
-                     line_number=line_number, format=source_field_length)
+    source_field_length, line_number):
+    """Parse a standard EDL event line into its components based on field lengths.
+    
+    Args:
+        line: The EDL line to parse
+        event_field_length: Length of the event number field (3 or 6)
+        source_field_length: Length of the source field (8, 32 or 128)
+        line_number: The line number in the original file
+        
+    Returns:
+        StmtEvent: A named tuple containing all parsed fields from the EDL line
+    """
+    # Get the column widths for this format
+    widths = _edl_column_widths(event_field_length, source_field_length)
+    
+    # Split the line into fields based on column widths
+    fields = []
+    pos = 0
+    for w in widths:
+        end = pos + w
+        field = line[pos:end].strip()
+        fields.append(field)
+        pos = end
+    
+    # Extract all components from the fields
+    event = fields[0]
+    reel = fields[2]
+    channels = fields[4] + fields[5]
+    trans = fields[6]
+    trans_op = fields[8]
+    source_in = fields[10]
+    source_out = fields[12]
+    record_in = fields[14]
+    record_out = fields[16]
+    
+    # The format field is optional, check if it exists
+    fmt = None
+    if len(fields) > 18:
+        fmt = fields[18]
+    
+    return StmtEvent(
+        event=event,
+        source=reel,
+        channels=channels,
+        trans=trans,
+        trans_op=trans_op,
+        source_in=source_in,
+        source_out=source_out,
+        record_in=record_in,
+        record_out=record_out,
+        format=fmt,
+        line_number=line_number
+    )
 
 
 def _parse_source_umid_statement(line, line_number):
