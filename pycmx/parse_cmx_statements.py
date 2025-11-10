@@ -31,7 +31,7 @@ def parse_cmx3600_statements(file: TextIO) -> List[object]:
     Return a list of every statement in the file argument.
     """
     lines = file.readlines()
-    return [_parse_cmx3600_line(line.strip(), line_number)
+    return [_parse_cmx3600_line(line.strip(), line_number - 1)
             for (line_number, line) in enumerate(lines)]
 
 
@@ -94,17 +94,16 @@ def _parse_title(line, line_num) -> StmtTitle:
     return StmtTitle(title=title, line_number=line_num)
 
 
-def _parse_fcm(line, line_num) -> StmtFCM:
-    val = line[4:].strip()
-    if val == "DROP FRAME":
-        return StmtFCM(drop=True, line_number=line_num)
-    else:
-        return StmtFCM(drop=False, line_number=line_num)
+def _parse_fcm(line, line_num) ->StmtFCM:
+    """TODO: Implement this function"""
+    content = line[4:].strip()
+    is_drop = content == "DROP FRAME"
+    return StmtFCM(drop=is_drop, line_number=line_num)
 
 
 def _parse_long_standard_form(line, source_field_length, line_number):
-    return _parse_columns_for_standard_form(line, 6, source_field_length,
-                                            line_number)
+    """TODO: Implement this function"""
+    return _parse_columns_for_standard_form(line, 6, source_field_length, line_number)
 
 
 def _parse_standard_form(line, line_number):
