@@ -44,7 +44,9 @@ class Event:
             for clip_name in clip_names:
                 if clip_name.affect == 'from':
                     start_name = clip_name
+                    end_name = clip_name
                 elif clip_name.affect == 'to':
+                    start_name = clip_name
                     end_name = clip_name
 
             the_zip.append([start_name, end_name])
@@ -61,7 +63,6 @@ class Event:
         else:
             the_zip.append([None] * len(edits_audio))
 
-        # attach trans name to last event
         try:
             trans_statement = self._trans_name_statements()[0]
             trans_names: List[Optional[Any]] = [None] * (len(edits_audio) - 1)
