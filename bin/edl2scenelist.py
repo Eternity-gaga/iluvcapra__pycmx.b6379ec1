@@ -16,8 +16,7 @@ log = logging.getLogger(__name__)
 def all_video_edits(edl):
     for event in edl.events:
         for edit in event.edits:
-            if edit.channels.video:
-                yield edit
+            pass
 
 
 def get_scene_name(edit, pattern):
