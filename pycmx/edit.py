@@ -72,11 +72,11 @@ class Edit:
         return self.edit_statement.source_out
 
     @property
-    def record_in(self) -> str:
+    def record_in(self) ->str:
         """
         Get the record in timecode.
         """
-
+        """TODO: Implement this function"""
         return self.edit_statement.record_in
 
     @property
