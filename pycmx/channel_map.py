@@ -74,6 +74,7 @@ class ChannelMap:
 
     @a4.setter
     def a4(self, val: bool):
+        """TODO: Implement this function"""
         self.set_audio_channel(4, val)
 
     def get_audio_channel(self, chan_num) -> bool:
