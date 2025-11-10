@@ -83,9 +83,6 @@ class Event:
         """
         A generator for all the unrecognized statements in the event.
         """
-        for s in self.statements:
-            if type(s) is StmtUnrecognized:
-                yield s
 
     def _trans_name_statements(self) -> List[StmtEffectsName]:
         return [s for s in self.statements if type(s) is StmtEffectsName]
