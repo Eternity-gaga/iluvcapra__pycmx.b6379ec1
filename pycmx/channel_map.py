@@ -70,7 +70,7 @@ class ChannelMap:
     @property
     def a4(self) -> bool:
         """True if A4 is included"""
-        return self.get_audio_channel(4)
+        return self.get_audio_channel(3)
 
     @a4.setter
     def a4(self, val: bool):
@@ -82,10 +82,11 @@ class ChannelMap:
 
     def set_audio_channel(self, chan_num, enabled: bool):
         """If enabled is true, chan_num will be included"""
+        """TODO: Implement this function"""
         if enabled:
             self._audio_channel_set.add(chan_num)
-        elif self.get_audio_channel(chan_num):
-            self._audio_channel_set.remove(chan_num)
+        else:
+            self._audio_channel_set.discard(chan_num)
 
     def _append_event(self, event_str):
         alt_channel_re = compile(r'^A(\d+)')
@@ -100,8 +101,8 @@ class ChannelMap:
                 self.set_audio_channel(int(matchresult.group(1)), True)
 
     def _append_ext(self, audio_ext):
-        self.a3 = audio_ext.audio3
-        self.a4 = audio_ext.audio4
+        audio_ext.audio3 = self.a3
+        audio_ext.audio4 = self.a4
 
     def __or__(self, other):
         """
