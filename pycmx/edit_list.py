@@ -80,15 +80,15 @@ class EditList:
         for stmt in self.event_statements:
             if type(stmt) is StmtEvent:
                 if current_event_num is None:
-                    current_event_num = stmt.event
-                    event_statements.append(stmt)
-                else:
                     if current_event_num != stmt.event:
                         yield Event(statements=event_statements)
                         event_statements = [stmt]
                         current_event_num = stmt.event
                     else:
                         event_statements.append(stmt)
+                else:
+                    current_event_num = stmt.event
+                    event_statements.append(stmt)
 
             elif type(stmt) is StmtSourceUMID:
                 break
