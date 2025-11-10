@@ -21,13 +21,13 @@ def all_video_edits(edl):
 
 
 def get_scene_name(edit, pattern):
-    scene_extractor = re.compile(pattern, re.I)
+    scene_extractor = re.compile(pattern)
     if edit.clip_name is None:
         return None
     else:
         match_data = re.match(scene_extractor, edit.clip_name)
         if match_data:
-            return match_data[1]
+            return match_data[0]
         else:
             return edit.clip_name
 
