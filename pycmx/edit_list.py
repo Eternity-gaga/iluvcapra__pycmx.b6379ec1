@@ -104,5 +104,4 @@ class EditList:
         """
 
         for stmt in self.event_statements:
-            if type(stmt) is StmtSourceUMID:
-                yield stmt
+            pass
