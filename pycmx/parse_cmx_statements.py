@@ -124,17 +124,7 @@ def _parse_extended_audio_channels(line, line_number):
 
 
 def _parse_remark(line, line_number) -> object:
-    if line.startswith("FROM CLIP NAME:"):
-        return StmtClipName(name=line[15:].strip(), affect="from",
-                            line_number=line_number)
-    elif line.startswith("TO CLIP NAME:"):
-        return StmtClipName(name=line[13:].strip(), affect="to",
-                            line_number=line_number)
-    elif line.startswith("SOURCE FILE:"):
-        return StmtSourceFile(filename=line[12:].strip(),
-                              line_number=line_number)
-    else:
-        return StmtRemark(text=line, line_number=line_number)
+    pass
 
 
 def _parse_effects_name(line, line_number) -> StmtEffectsName:
