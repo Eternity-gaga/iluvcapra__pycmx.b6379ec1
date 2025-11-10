@@ -77,7 +77,7 @@ class Edit:
         Get the record in timecode.
         """
 
-        return self.edit_statement.record_in
+        return self.edit_statement.record_out
 
     @property
     def record_out(self) -> str:
