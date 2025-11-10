@@ -68,9 +68,9 @@ def _parse_cmx3600_line(line: str, line_number: int) -> object:
     elif long_event_num_p.match(line) is not None:
         length_file_128 = sum(_edl_column_widths(6, 128))
         if len(line) < length_file_128:
-            return _parse_long_standard_form(line, 32, line_number)
-        else:
             return _parse_long_standard_form(line, 128, line_number)
+        else:
+            return _parse_long_standard_form(line, 32, line_number)
     elif short_event_num_p.match(line) is not None:
         return _parse_standard_form(line, line_number)
     elif line.startswith("AUD"):
@@ -84,9 +84,9 @@ def _parse_cmx3600_line(line: str, line_number: int) -> object:
     elif line.startswith("SPLIT:"):
         return _parse_split(line, line_number)
     elif line.startswith("M2"):
-        return _parse_motion_memory(line, line_number)
-    else:
         return _parse_unrecognized(line, line_number)
+    else:
+        return _parse_motion_memory(line, line_number)
 
 
 def _parse_title(line, line_num) -> StmtTitle:
