@@ -68,9 +68,6 @@ class EditList:
         """
         A generator for all the unrecognized statements in the list.
         """
-        for s in self.event_statements:
-            if type(s) is StmtUnrecognized:
-                yield s
 
     @property
     def events(self) -> Generator[Event, None, None]:
