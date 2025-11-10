@@ -96,7 +96,7 @@ class Edit:
         return self.edit_statement.source
 
     @property
-    def black(self) -> bool:
+    def black(self) ->bool:
         """
         Black video or silence should be used as the source for this event.
         """
