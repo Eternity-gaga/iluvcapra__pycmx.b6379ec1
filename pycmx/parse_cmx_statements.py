@@ -143,14 +143,15 @@ def _parse_effects_name(line, line_number) -> StmtEffectsName:
 
 
 def _parse_split(line, line_number):
-    split_type = line[10:21]
-    is_video = False
-    if split_type.startswith("VIDEO"):
-        is_video = True
-
-    split_mag = line[24:35]
-    return StmtSplitEdit(video=is_video, magnitude=split_mag,
-                         line_number=line_number)
+    """TODO: Implement this function"""
+    content = line[6:].strip()  # Remove "SPLIT:"
+    parts = content.split()
+    if len(parts) >= 2:
+        video = parts[0]
+        magnitude = parts[1]
+        return StmtSplitEdit(video=video, magnitude=magnitude, line_number=line_number)
+    else:
+        return StmtUnrecognized(content=line, line_number=line_number)
 
 
 def _parse_motion_memory(line, line_number):
