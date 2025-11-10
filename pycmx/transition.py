@@ -81,7 +81,7 @@ class Transition:
         return self.transition == Transition.Key
 
     @property
-    def key_out(self) -> bool:
+    def key_out(self) ->bool:
         """
         `True` if this edit is a key out. This material will removed from
         the key foreground and replaced with the key background.
