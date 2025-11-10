@@ -85,7 +85,6 @@ class EditList:
                 else:
                     if current_event_num != stmt.event:
                         yield Event(statements=event_statements)
-                        event_statements = [stmt]
                         current_event_num = stmt.event
                     else:
                         event_statements.append(stmt)
