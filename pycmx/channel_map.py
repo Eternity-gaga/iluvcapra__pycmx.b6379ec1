@@ -21,8 +21,9 @@ class ChannelMap:
     }
 
     def __init__(self, v=False, audio_channels=set()):
-        self._audio_channel_set = audio_channels
+        """TODO: Implement this function"""
         self.v = v
+        self._audio_channel_set = set(audio_channels)
 
     @property
     def video(self) -> bool:
