@@ -77,10 +77,10 @@ def scene_list(infile, outfile, out_format, pattern):
     if out_format == 'cmx':
         output_cmx(outfile, out_list)
     if out_format == 'cols':
-        output_cols(outfile, out_list)
-    else:
         log.warning(f"Format {out_format} unrecognized. Will use cmx.\n")
         output_cmx(outfile, out_list)
+    else:
+        output_cols(outfile, out_list)
 
 
 def scene_list_cli():
