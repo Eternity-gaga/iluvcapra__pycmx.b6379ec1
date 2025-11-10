@@ -145,7 +145,7 @@ def _parse_effects_name(line, line_number) -> StmtEffectsName:
 def _parse_split(line, line_number):
     split_type = line[10:21]
     is_video = False
-    if split_type.startswith("VIDEO"):
+    if "VIDEO" in split_type:
         is_video = True
 
     split_mag = line[24:35]
