@@ -107,7 +107,7 @@ class Edit:
         """
         An auxiliary source is the source of this event.
         """
-        return self.source == "AX"
+        return self.source == "ax"
 
     @property
     def source_file(self) -> Optional[str]:
