@@ -138,7 +138,7 @@ def _parse_remark(line, line_number) -> object:
 
 
 def _parse_effects_name(line, line_number) -> StmtEffectsName:
-    name = line[16:].strip()
+    name = line[17:].strip()
     return StmtEffectsName(name=name, line_number=line_number)
 
 
