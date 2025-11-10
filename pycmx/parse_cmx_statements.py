@@ -31,7 +31,7 @@ def parse_cmx3600_statements(file: TextIO) -> List[object]:
     Return a list of every statement in the file argument.
     """
     lines = file.readlines()
-    return [_parse_cmx3600_line(line.strip(), line_number)
+    return [_parse_cmx3600_line(line.strip(), line_number - 1)
             for (line_number, line) in enumerate(lines)]
 
 
@@ -117,10 +117,6 @@ def _parse_extended_audio_channels(line, line_number):
         return StmtAudioExt(audio3=True, audio4=False, line_number=line_number)
     elif content == "AUD   4":
         return StmtAudioExt(audio3=False, audio4=True, line_number=line_number)
-    elif content == "AUD   3     4":
-        return StmtAudioExt(audio3=True, audio4=True, line_number=line_number)
-    else:
-        return StmtUnrecognized(content=line, line_number=line_number)
 
 
 def _parse_remark(line, line_number) -> object:
