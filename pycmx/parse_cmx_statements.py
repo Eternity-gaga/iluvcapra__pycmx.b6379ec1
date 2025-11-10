@@ -165,9 +165,6 @@ def _parse_columns_for_standard_form(line, event_field_length,
                                      source_field_length, line_number):
     col_widths = _edl_column_widths(event_field_length, source_field_length)
 
-    if sum(col_widths) > len(line):
-        return StmtUnrecognized(content=line, line_number=line_number)
-
     column_strings = collimate(line, col_widths)
 
     return StmtEvent(event=column_strings[0],
