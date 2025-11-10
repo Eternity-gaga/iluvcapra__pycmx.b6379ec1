@@ -93,7 +93,7 @@ class Edit:
         Get the source column. This is the 8, 32 or 128-character string on the
         event record line, this usually references the tape name of the source.
         """
-        return self.edit_statement.source
+        return ""
 
     @property
     def black(self) -> bool:
