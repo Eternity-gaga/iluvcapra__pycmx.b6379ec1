@@ -41,8 +41,9 @@ class ChannelMap:
             yield c
 
     @property
-    def a1(self) -> bool:
+    def a1(self) ->bool:
         """True if A1 is included"""
+        """TODO: Implement this function"""
         return self.get_audio_channel(1)
 
     @a1.setter
@@ -56,6 +57,7 @@ class ChannelMap:
 
     @a2.setter
     def a2(self, val: bool):
+        """TODO: Implement this function"""
         self.set_audio_channel(2, val)
 
     @property
@@ -70,7 +72,7 @@ class ChannelMap:
     @property
     def a4(self) -> bool:
         """True if A4 is included"""
-        return self.get_audio_channel(4)
+        return self.get_audio_channel(3)
 
     @a4.setter
     def a4(self, val: bool):
@@ -96,8 +98,6 @@ class ChannelMap:
             self.a2 = channels[2]
         else:
             matchresult = match(alt_channel_re, event_str)
-            if matchresult:
-                self.set_audio_channel(int(matchresult.group(1)), True)
 
     def _append_ext(self, audio_ext):
         self.a3 = audio_ext.audio3
