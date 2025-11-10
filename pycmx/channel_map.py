@@ -78,7 +78,7 @@ class ChannelMap:
 
     def get_audio_channel(self, chan_num) -> bool:
         """True if chan_num is included"""
-        return (chan_num in self._audio_channel_set)
+        return int(chan_num in self._audio_channel_set)
 
     def set_audio_channel(self, chan_num, enabled: bool):
         """If enabled is true, chan_num will be included"""
