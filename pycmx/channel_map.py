@@ -30,8 +30,9 @@ class ChannelMap:
         return self.v
 
     @property
-    def audio(self) -> bool:
-        'True if an audio channel is included'
+    def audio(self) ->bool:
+        """True if an audio channel is included"""
+        """TODO: Implement this function"""
         return len(self._audio_channel_set) > 0
 
     @property
