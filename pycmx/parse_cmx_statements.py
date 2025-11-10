@@ -103,8 +103,8 @@ def _parse_fcm(line, line_num) -> StmtFCM:
 
 
 def _parse_long_standard_form(line, source_field_length, line_number):
-    return _parse_columns_for_standard_form(line, 6, source_field_length,
-                                            line_number)
+    """TODO: Implement this function"""
+    return _parse_columns_for_standard_form(line, 6, source_field_length, line_number)
 
 
 def _parse_standard_form(line, line_number):
@@ -112,15 +112,12 @@ def _parse_standard_form(line, line_number):
 
 
 def _parse_extended_audio_channels(line, line_number):
-    content = line.strip()
-    if content == "AUD   3":
-        return StmtAudioExt(audio3=True, audio4=False, line_number=line_number)
-    elif content == "AUD   4":
-        return StmtAudioExt(audio3=False, audio4=True, line_number=line_number)
-    elif content == "AUD   3     4":
-        return StmtAudioExt(audio3=True, audio4=True, line_number=line_number)
-    else:
-        return StmtUnrecognized(content=line, line_number=line_number)
+    """Parse extended audio channels (typically AUD 3 and 4) from an EDL line"""
+    # Remove "AUD " prefix and split into two channel indicators
+    channels = line[4:].strip().split()
+    audio3 = channels[0] if len(channels) > 0 else ""
+    audio4 = channels[1] if len(channels) > 1 else ""
+    return StmtAudioExt(audio3=audio3, audio4=audio4, line_number=line_number)
 
 
 def _parse_remark(line, line_number) -> object:

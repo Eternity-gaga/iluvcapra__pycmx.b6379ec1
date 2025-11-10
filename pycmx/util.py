@@ -26,5 +26,5 @@ def collimate(a_string, column_widths):
 
     width = column_widths[0]
     element = a_string[:width]
-    rest = a_string[width:]
+    rest = a_string[width-1:]
     return [element] + collimate(rest, column_widths[1:])

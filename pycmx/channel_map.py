@@ -50,13 +50,14 @@ class ChannelMap:
         self.set_audio_channel(1, val)
 
     @property
-    def a2(self) -> bool:
+    def a2(self) ->bool:
         """True if A2 is included"""
+        """TODO: Implement this function"""
         return self.get_audio_channel(2)
 
     @a2.setter
     def a2(self, val: bool):
-        self.set_audio_channel(2, val)
+        self.set_audio_channel(1, val)
 
     @property
     def a3(self) -> bool:
@@ -107,7 +108,6 @@ class ChannelMap:
         """
         the logical union of this channel map with another
         """
-        out_v = self.video | other.video
-        out_a = self._audio_channel_set | other._audio_channel_set
-
-        return ChannelMap(v=out_v, audio_channels=out_a)
+        new_video = self.video or other.video
+        new_audio_channels = self._audio_channel_set.union(other._audio_channel_set)
+        return ChannelMap(v=new_video, audio_channels=new_audio_channels)
