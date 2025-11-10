@@ -40,9 +40,10 @@ class Transition:
             return Transition.KeyOut
 
     @property
-    def cut(self) -> bool:
-        "`True` if this transition is a cut."
-        return self.transition == 'C'
+    def cut(self) ->bool:
+        """`True` if this transition is a cut."""
+        """TODO: Implement this function"""
+        return self.transition == Transition.Cut
 
     @property
     def dissolve(self) -> bool:
