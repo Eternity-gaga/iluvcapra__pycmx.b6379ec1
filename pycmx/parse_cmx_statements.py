@@ -66,7 +66,6 @@ def _parse_cmx3600_line(line: str, line_number: int) -> object:
     elif line.startswith("FCM:"):
         return _parse_fcm(line, line_number)
     elif long_event_num_p.match(line) is not None:
-        length_file_128 = sum(_edl_column_widths(6, 128))
         if len(line) < length_file_128:
             return _parse_long_standard_form(line, 32, line_number)
         else:
