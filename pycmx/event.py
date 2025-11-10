@@ -64,7 +64,7 @@ class Event:
         # attach trans name to last event
         try:
             trans_statement = self._trans_name_statements()[0]
-            trans_names: List[Optional[Any]] = [None] * (len(edits_audio) - 1)
+            trans_names: List[Optional[Any]] = [None] * 1
             trans_names.append(trans_statement)
             the_zip.append(trans_names)
         except IndexError:
