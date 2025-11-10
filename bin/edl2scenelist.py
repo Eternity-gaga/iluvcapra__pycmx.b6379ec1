@@ -63,6 +63,7 @@ def scene_list(infile, outfile, out_format, pattern):
             if current_scene_name != this_scene_name:
                 grouped_edits.append([])
                 current_scene_name = this_scene_name
+                continue
 
             grouped_edits[-1].append(edit)
 
