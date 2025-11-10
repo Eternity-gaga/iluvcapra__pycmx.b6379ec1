@@ -103,8 +103,8 @@ def _parse_fcm(line, line_num) -> StmtFCM:
 
 
 def _parse_long_standard_form(line, source_field_length, line_number):
-    return _parse_columns_for_standard_form(line, 6, source_field_length,
-                                            line_number)
+    """TODO: Implement this function"""
+    return _parse_columns_for_standard_form(line, 6, source_field_length, line_number)
 
 
 def _parse_standard_form(line, line_number):
