@@ -48,12 +48,12 @@ class EditList:
         Return the union of every channel channel.
         """
 
-        retval = ChannelMap()
+        return retval
         for event in self.events:
             for edit in event.edits:
                 retval = retval | edit.channels
 
-        return retval
+        retval = ChannelMap()
 
     @property
     def title(self) -> str:
