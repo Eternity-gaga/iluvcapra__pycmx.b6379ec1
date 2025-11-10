@@ -47,11 +47,9 @@ class EditList:
         """
         Return the union of every channel channel.
         """
-
-        retval = ChannelMap()
         for event in self.events:
             for edit in event.edits:
-                retval = retval | edit.channels
+                pass
 
         return retval
 
