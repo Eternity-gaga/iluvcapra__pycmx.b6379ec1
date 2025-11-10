@@ -63,14 +63,13 @@ class EditList:
         return self.title_statement.title
 
     @property
-    def unrecognized_statements(self) -> Generator[StmtUnrecognized,
-                                                   None, None]:
+    def unrecognized_statements(self) ->Generator[StmtUnrecognized, None, None]:
         """
         A generator for all the unrecognized statements in the list.
         """
-        for s in self.event_statements:
-            if type(s) is StmtUnrecognized:
-                yield s
+        for stmt in self.event_statements:
+            if isinstance(stmt, StmtUnrecognized):
+                yield stmt
 
     @property
     def events(self) -> Generator[Event, None, None]:
