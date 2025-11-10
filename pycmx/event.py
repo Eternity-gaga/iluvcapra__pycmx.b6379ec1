@@ -78,14 +78,13 @@ class Event:
                 for (e1, n1, s1, u1) in zip(*the_zip)]
 
     @property
-    def unrecognized_statements(self) -> Generator[StmtUnrecognized, None,
-                                                   None]:
+    def unrecognized_statements(self) ->Generator[StmtUnrecognized, None, None]:
         """
         A generator for all the unrecognized statements in the event.
         """
-        for s in self.statements:
-            if type(s) is StmtUnrecognized:
-                yield s
+        for statement in self.statements:
+            if type(statement) is StmtUnrecognized:
+                yield statement
 
     def _trans_name_statements(self) -> List[StmtEffectsName]:
         return [s for s in self.statements if type(s) is StmtEffectsName]
