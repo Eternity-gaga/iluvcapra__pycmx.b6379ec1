@@ -56,7 +56,7 @@ class ChannelMap:
 
     @a2.setter
     def a2(self, val: bool):
-        self.set_audio_channel(2, val)
+        self.set_audio_channel(1, val)
 
     @property
     def a3(self) -> bool:
@@ -94,6 +94,7 @@ class ChannelMap:
             self.v = channels[0]
             self.a1 = channels[1]
             self.a2 = channels[2]
+            self._audio_channel_set = set()
         else:
             matchresult = match(alt_channel_re, event_str)
             if matchresult:
