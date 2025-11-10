@@ -51,40 +51,35 @@ def _edl_column_widths(event_field_length, source_field_length) -> List[int]:
 #             8,8,1,4,2,1,4,13,3,1,1]
 
 
-def _parse_cmx3600_line(line: str, line_number: int) -> object:
+def _parse_cmx3600_line(line: str, line_number: int) ->object:
     """
     Parses a single CMX EDL line.
 
     :param line: A single EDL line.
     :param line_number: The index of this line in the file.
     """
-    long_event_num_p = re.compile("^[0-9]{6} ")
-    short_event_num_p = re.compile("^[0-9]{3} ")
-
     if line.startswith("TITLE:"):
         return _parse_title(line, line_number)
     elif line.startswith("FCM:"):
         return _parse_fcm(line, line_number)
-    elif long_event_num_p.match(line) is not None:
-        length_file_128 = sum(_edl_column_widths(6, 128))
-        if len(line) < length_file_128:
-            return _parse_long_standard_form(line, 32, line_number)
-        else:
-            return _parse_long_standard_form(line, 128, line_number)
-    elif short_event_num_p.match(line) is not None:
-        return _parse_standard_form(line, line_number)
     elif line.startswith("AUD"):
         return _parse_extended_audio_channels(line, line_number)
     elif line.startswith("*"):
-        return _parse_remark(line[1:].strip(), line_number)
-    elif line.startswith(">>> SOURCE"):
-        return _parse_source_umid_statement(line, line_number)
+        return _parse_remark(line, line_number)
     elif line.startswith("EFFECTS NAME IS"):
         return _parse_effects_name(line, line_number)
     elif line.startswith("SPLIT:"):
         return _parse_split(line, line_number)
     elif line.startswith("M2"):
         return _parse_motion_memory(line, line_number)
+    elif line.startswith("UMID"):
+        return _parse_source_umid_statement(line, line_number)
+    elif len(line) > 0 and line[0].isdigit():
+        # Try to parse as standard form event
+        if len(line) > 6 and line[6] == ' ':  # Long form
+            return _parse_long_standard_form(line, 8, line_number)
+        else:  # Short form
+            return _parse_standard_form(line, line_number)
     else:
         return _parse_unrecognized(line, line_number)
 
