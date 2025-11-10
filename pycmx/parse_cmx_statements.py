@@ -89,17 +89,14 @@ def _parse_cmx3600_line(line: str, line_number: int) -> object:
         return _parse_unrecognized(line, line_number)
 
 
-def _parse_title(line, line_num) -> StmtTitle:
-    title = line[6:].strip()
-    return StmtTitle(title=title, line_number=line_num)
+def _parse_title(line, line_num) ->StmtTitle:
+    """TODO: Implement this function"""
+    title_text = line[6:].strip()  # Remove "TITLE:" prefix and any surrounding whitespace
+    return StmtTitle(title=title_text, line_number=line_num)
 
 
 def _parse_fcm(line, line_num) -> StmtFCM:
     val = line[4:].strip()
-    if val == "DROP FRAME":
-        return StmtFCM(drop=True, line_number=line_num)
-    else:
-        return StmtFCM(drop=False, line_number=line_num)
 
 
 def _parse_long_standard_form(line, source_field_length, line_number):
@@ -112,7 +109,6 @@ def _parse_standard_form(line, line_number):
 
 
 def _parse_extended_audio_channels(line, line_number):
-    content = line.strip()
     if content == "AUD   3":
         return StmtAudioExt(audio3=True, audio4=False, line_number=line_number)
     elif content == "AUD   4":
@@ -158,6 +154,7 @@ def _parse_motion_memory(line, line_number):
 
 
 def _parse_unrecognized(line, line_number):
+    """TODO: Implement this function"""
     return StmtUnrecognized(content=line, line_number=line_number)
 
 
@@ -183,5 +180,14 @@ def _parse_columns_for_standard_form(line, event_field_length,
 
 
 def _parse_source_umid_statement(line, line_number):
-    # trimmed = line[3:].strip()
-    return StmtSourceUMID(name=None, umid=None, line_number=line_number)
+    """Parse a SOURCE statement with UMID in the format '>>> SOURCE name UMID'"""
+    content = line[11:].strip()  # Remove ">>> SOURCE"
+    parts = content.split()
+    if len(parts) >= 2:
+        # Join all parts except last as name (in case name has spaces)
+        name = ' '.join(parts[:-1])
+        umid = parts[-1]
+        return StmtSourceUMID(name=name, umid=umid, line_number=line_number)
+    else:
+        # If we can't parse properly, return as unrecognized
+        return StmtUnrecognized(content=line, line_number=line_number)
