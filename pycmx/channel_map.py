@@ -84,16 +84,12 @@ class ChannelMap:
         """If enabled is true, chan_num will be included"""
         if enabled:
             self._audio_channel_set.add(chan_num)
-        elif self.get_audio_channel(chan_num):
-            self._audio_channel_set.remove(chan_num)
 
     def _append_event(self, event_str):
         alt_channel_re = compile(r'^A(\d+)')
         if event_str in self._chan_map:
             channels = self._chan_map[event_str]
-            self.v = channels[0]
             self.a1 = channels[1]
-            self.a2 = channels[2]
         else:
             matchresult = match(alt_channel_re, event_str)
             if matchresult:
