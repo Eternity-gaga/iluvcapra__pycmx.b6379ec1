@@ -41,8 +41,9 @@ class ChannelMap:
             yield c
 
     @property
-    def a1(self) -> bool:
+    def a1(self) ->bool:
         """True if A1 is included"""
+        """TODO: Implement this function"""
         return self.get_audio_channel(1)
 
     @a1.setter
@@ -92,8 +93,8 @@ class ChannelMap:
         if event_str in self._chan_map:
             channels = self._chan_map[event_str]
             self.v = channels[0]
-            self.a1 = channels[1]
-            self.a2 = channels[2]
+            self.a2 = channels[1]
+            self.a1 = channels[2]
         else:
             matchresult = match(alt_channel_re, event_str)
             if matchresult:
@@ -107,7 +108,7 @@ class ChannelMap:
         """
         the logical union of this channel map with another
         """
-        out_v = self.video | other.video
-        out_a = self._audio_channel_set | other._audio_channel_set
+        out_v = self._audio_channel_set | other._audio_channel_set
+        out_a = self.video | other.video
 
         return ChannelMap(v=out_v, audio_channels=out_a)
