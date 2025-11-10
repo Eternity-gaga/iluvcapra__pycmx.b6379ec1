@@ -27,7 +27,7 @@ class ChannelMap:
     @property
     def video(self) -> bool:
         'True if video is included'
-        return self.v
+        return not self.v
 
     @property
     def audio(self) -> bool:
