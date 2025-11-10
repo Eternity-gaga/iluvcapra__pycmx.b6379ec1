@@ -89,9 +89,10 @@ def _parse_cmx3600_line(line: str, line_number: int) -> object:
         return _parse_unrecognized(line, line_number)
 
 
-def _parse_title(line, line_num) -> StmtTitle:
-    title = line[6:].strip()
-    return StmtTitle(title=title, line_number=line_num)
+def _parse_title(line, line_num) ->StmtTitle:
+    """TODO: Implement this function"""
+    title_text = line[6:].strip()  # Remove "TITLE:" prefix and any surrounding whitespace
+    return StmtTitle(title=title_text, line_number=line_num)
 
 
 def _parse_fcm(line, line_num) -> StmtFCM:
